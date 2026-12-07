@@ -7,7 +7,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 `movie10.dash` builds the data bundle behind a dashboard that plays CNeuroMod *movie10* viewing
 sessions (four films cut in ~10 min segments): video, parcellated BOLD and physiology on one
 clock. It is an [`airoh`](https://pypi.org/project/airoh/) project whose pipeline, bundle format
-(`0.7.0`) and player are the pinned `cndash` package (`~/git/cneuromod.dash.code`, its own
+(`0.8.0`) and player are the pinned `cndash` package (`~/git/cneuromod.dash.code`, its own
 CLAUDE.md). All inputs are registered-access CNeuroMod data.
 
 **Status (2026-12-06, scaffolded from friends.dash after the split):** the adapter, config and

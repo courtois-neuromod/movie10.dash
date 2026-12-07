@@ -21,7 +21,7 @@ uv sync
 
 ## Bundle format
 
-Specified in cndash's `FORMAT.md` (format `0.7.0`); what the movie10 pipeline puts in a bundle is
+Specified in cndash's `FORMAT.md` (format `0.8.0`); what the movie10 pipeline puts in a bundle is
 in [`output_data/CONTENT.md`](output_data/CONTENT.md). The synthetic fixture bundle ships with
 cndash (`invoke serve --fixture`).
 
