@@ -55,9 +55,12 @@ demo:
   clip_s: 60                    # real seconds per clip
   time_scale: 4                 # played 4x faster: a 15 s video
   propose_after_s: 120
-  clips:
-    - {segment: bourne01, start_s: 120}
-  video: {width: 568, height: 240, blur_sigma: 4, fps: 30, crf: 30, preset: slow}  # 2.37:1, as the source
+  clips:                        # one per film, starts chosen from frames of the full bundle
+    - {segment: bourne01, start_s: 240}   # Berlin at night, then the street
+    - {segment: figures01, start_s: 180}  # the car breakdown, the police officer
+    - {segment: life01, start_s: 420}     # a cheetah stalks, then the chase
+    - {segment: wolf01, start_s: 300}     # office conversation
+  video: {width: 568, height: 240, blur_sigma: 4, fps: 30, crf: 30, preset: slow}  # ~2.4:1, as the sources
   event_tracks: []
   bg_voxel_mm: 2.0
   max_file_bytes: 2000000

@@ -1,8 +1,8 @@
 {
-  "command": "/home/pbellec/git/movie10.dash/.venv/bin/invoke run --subject 01 --segment bourne01",
+  "command": "/home/pbellec/git/movie10.dash/.venv/bin/invoke run --subject 01 --segment wolf01,life01,figures01",
   "environment": {
     "lockfiles": {
-      "uv.lock": "8ea05471348ad24501c3c52f3c5635783fdfdd32ffdd0fa7f85b04683b118a2f"
+      "uv.lock": "7066cd7a32e8777df80b91e27b8caee75f0fef02f52e21c50641e308bf65034b"
     },
     "packages": {
       "airoh": "0.6.0",
@@ -34,7 +34,7 @@
       }
     },
     "manifest_file": "source_data/MANIFEST.json",
-    "manifest_sha256": "d36ac7d9a4689cca6995f7ebb976cacc7fbefc90d855631e09389d1b0b494c60"
+    "manifest_sha256": "04abc51087cc12817c4475ef8a81aa55cc2d56d17a25ac5445e7a8bca109f933"
   },
   "outputs": {
     "bundle/atlas/sub-01/bg.png": {
@@ -58,20 +58,56 @@
       "size_bytes": 42217
     },
     "bundle/index.json": {
-      "sha256": "f433501764931297ff3f6c681f10ee0ff3d535691ea2d3279d28a8d060ba0bd5",
-      "size_bytes": 825
+      "sha256": "dac9d5b39fa89ffedc4af8082d489209ff2f3f732a68f0ca8853105c89f46b30",
+      "size_bytes": 3087
     },
     "bundle/stim/bourne01/audio_envelope.bin": {
-      "sha256": "3403b031be3c899394e4bcef30b293aba6ce859dfd0ba5c29a399aca56bbe381",
-      "size_bytes": 6000
+      "sha256": "226670f197a71bebe15acbd9024d0c91ecdeaaca1b170c47fd396b2fe710b6f2",
+      "size_bytes": 60306
     },
     "bundle/stim/bourne01/audio_envelope.json": {
-      "sha256": "37faccf6cf57c646c247db64d76ad8b83f86a9a8d28b1fe6700934caddf4937a",
-      "size_bytes": 245
+      "sha256": "9462f99b1288f70f5dfb67add7571fcf5a772385408ddbc4c80b9059db194339",
+      "size_bytes": 246
     },
     "bundle/stim/bourne01/video.mp4": {
       "sha256": "b4b34c16248fcd007f4673c81e52bfafcd1060b370f5de39bdb2269c2980f899",
       "size_bytes": 45690842
+    },
+    "bundle/stim/figures01/audio_envelope.bin": {
+      "sha256": "ac1eb6589a445b24e6c542f664dc6a8b1cea71a360e4ab3fd9d2520e083b0df2",
+      "size_bytes": 59818
+    },
+    "bundle/stim/figures01/audio_envelope.json": {
+      "sha256": "0a9a6a2b466c7e007d0e3113562c904c8054205358e48d8c415baa26230f96f8",
+      "size_bytes": 246
+    },
+    "bundle/stim/figures01/video.mp4": {
+      "sha256": "e250ec5a4af0e89aabd6afde873a203fd9f3b65059c79ce4f46400544c0fc073",
+      "size_bytes": 50621341
+    },
+    "bundle/stim/life01/audio_envelope.bin": {
+      "sha256": "310e666a9b4b4384957f72e22a281a958b45a4605fa5c2110eaec8b7e5b2576b",
+      "size_bytes": 60818
+    },
+    "bundle/stim/life01/audio_envelope.json": {
+      "sha256": "94417a63ac58ce96ce93f230ea358b88351f1133b36294b92d0e38d63664685d",
+      "size_bytes": 246
+    },
+    "bundle/stim/life01/video.mp4": {
+      "sha256": "2fa02873fb6fd3c76ed816b58ed93322e9d5d42940ed0b902c398cd3e31e9705",
+      "size_bytes": 91134566
+    },
+    "bundle/stim/wolf01/audio_envelope.bin": {
+      "sha256": "40d78a2ddf11e1d578cade1b2596dbf25d82103c9d69c0ae633e998d5cd96de3",
+      "size_bytes": 60508
+    },
+    "bundle/stim/wolf01/audio_envelope.json": {
+      "sha256": "f811cd238c1e8d49f8edc1274313fc263e8dfdeeba1f868508d2483dc220d542",
+      "size_bytes": 245
+    },
+    "bundle/stim/wolf01/video.mp4": {
+      "sha256": "8bdae15683459ab1afe42ccc56f5ffd6bf3a3b154391d1c45c343c889e2ef982",
+      "size_bytes": 69118083
     },
     "bundle/sub-01/bourne01/brain.bin": {
       "sha256": "db6099c13c0a24cb88e52278dfb876edce6285ada2a6c70a998cfe70afa294df",
@@ -85,13 +121,189 @@
       "sha256": "0ab88ef86cf44284f3a204e1bf63adf3df2a7f619b6115207ab5d7e3a20539ca",
       "size_bytes": 240792
     },
+    "bundle/sub-01/figures01/brain.bin": {
+      "sha256": "d3b27d6c0f42982e3e523dd146ca8b9911094f9a747e2227ec1a766affb71749",
+      "size_bytes": 464940
+    },
+    "bundle/sub-01/figures01/meta.json": {
+      "sha256": "fd6032fc3cf7cb40086cd03363ca47fabbeaaede316782860ec2df4ba2f76a6e",
+      "size_bytes": 25370
+    },
+    "bundle/sub-01/figures01/physio.bin": {
+      "sha256": "40025f289d319726a5c9d564f73e0557a95f1eb6b5b6963c5f103ffbffb42d27",
+      "size_bytes": 243776
+    },
+    "bundle/sub-01/figures01_run-2/brain.bin": {
+      "sha256": "53c40069d804b0826a02d5aed53ffef0c5385c48cf0076a41400edba50ea6838",
+      "size_bytes": 464940
+    },
+    "bundle/sub-01/figures01_run-2/meta.json": {
+      "sha256": "5a548ba9800b3121e8013abe8f2a3d0d0ae708a048c189ffc66c9aaae8f17d1a",
+      "size_bytes": 22472
+    },
+    "bundle/sub-01/figures01_run-2/physio.bin": {
+      "sha256": "d2b80922377fd92d6eae8cc359a06042bf889556ca9c3e98b596bacdf9fba9f6",
+      "size_bytes": 243768
+    },
+    "bundle/sub-01/life01/brain.bin": {
+      "sha256": "21cc9c4f0ae2d554f3787d4d0f79a7191a22551e2d191aa5c5bbb6d91493ee0e",
+      "size_bytes": 460404
+    },
+    "bundle/sub-01/life01/meta.json": {
+      "sha256": "639b705c3dbea17159844fb59eba829d3abfe722228e460e925282d31fc3e464",
+      "size_bytes": 26067
+    },
+    "bundle/sub-01/life01/physio.bin": {
+      "sha256": "e2cbd89616e30dfb1f7c477a016d0fb69395c261cd23ec415352236a366fba66",
+      "size_bytes": 241384
+    },
+    "bundle/sub-01/life01_run-2/brain.bin": {
+      "sha256": "7a3d9bc1d529eafb5f194794df880069c494028d4d2763dccf5dd06c157418b3",
+      "size_bytes": 464940
+    },
+    "bundle/sub-01/life01_run-2/meta.json": {
+      "sha256": "abb2ecfa87a0552f71e5c4da05dc6e192da1d33d2c9e2ef119bb6450d191387b",
+      "size_bytes": 24779
+    },
+    "bundle/sub-01/life01_run-2/physio.bin": {
+      "sha256": "9031230dbfa4ea17fe144b883943daf01a480477531c2e98d467c11e426dab59",
+      "size_bytes": 243768
+    },
+    "bundle/sub-01/wolf01/brain.bin": {
+      "sha256": "6db13cf38ddc0dfea564ebe33b02af643c178387eddef74a1ac02421a0a8237d",
+      "size_bytes": 460404
+    },
+    "bundle/sub-01/wolf01/meta.json": {
+      "sha256": "87277d90e3a77e97a82e65df8784d178563a3d4df82d092525f7351db5c968c1",
+      "size_bytes": 25029
+    },
+    "bundle/sub-01/wolf01/physio.bin": {
+      "sha256": "738de160babe7528e32c6ff0576210719633b742355e3c7daa3d81f9f89ef2ba",
+      "size_bytes": 241392
+    },
+    "demo/atlas/sub-01/bg.png": {
+      "sha256": "3d46033d90be455289debb2166632209f4b028f7416086580913be6ad2927461",
+      "size_bytes": 534069
+    },
+    "demo/atlas/sub-01/labels.png": {
+      "sha256": "538e486143751341b5a277588883ef9bdc63c25e40c2f2c6b7337052d7179332",
+      "size_bytes": 135930
+    },
+    "demo/atlas/sub-01/parcels.json": {
+      "sha256": "baebe3216805bfd64a64ed12e02deb3e4b45c17ef95421a2e521b33e1c625fd9",
+      "size_bytes": 223018
+    },
+    "demo/atlas/sub-01/surf_bg.png": {
+      "sha256": "2bcbd57521a32204998fb78681b59a8fea88e9c94b783b47bc2359924236c007",
+      "size_bytes": 21984
+    },
+    "demo/atlas/sub-01/surf_labels.png": {
+      "sha256": "519520793ac9e7a0db3917d7c92a2363a60bb1cc3200ac43199611ac9df9537d",
+      "size_bytes": 42217
+    },
+    "demo/index.json": {
+      "sha256": "5402eed3db648103ac1c9c1ffb9a2ec92d0a1a3f3d2a1c3234a562f8a0e8dc97",
+      "size_bytes": 820
+    },
+    "demo/stim/bourne01/audio_envelope.bin": {
+      "sha256": "c26672add450f224a5c44068c6abd9b553dd4f2c6658a9534a9c92aead79a3bd",
+      "size_bytes": 6000
+    },
+    "demo/stim/bourne01/audio_envelope.json": {
+      "sha256": "caa5bc09d3130a0d884aae9847d639f1420b228c003e32744fb9e8135524fc2b",
+      "size_bytes": 246
+    },
+    "demo/stim/bourne01/video.mp4": {
+      "sha256": "6f9fcad673ea3079b8e49db0fd9a382e92a501694c48a3010bba3368ab8c29e4",
+      "size_bytes": 119067
+    },
+    "demo/sub-01/bourne01/brain.bin": {
+      "sha256": "2894690e1a988d5b683c4ed48eff77b18154ff4a5089f78032855293abce31d9",
+      "size_bytes": 46494
+    },
+    "demo/sub-01/bourne01/meta.json": {
+      "sha256": "4cf2a8eb94ddbf9662ba13f47c7ff3edb9ad09315053f5fed70cae36bdaf0602",
+      "size_bytes": 3511
+    },
+    "demo/sub-01/bourne01/physio.bin": {
+      "sha256": "03243244f02e5caca8f205faaf677e45a4f64297a2fe5e5d352b13173ab3683d",
+      "size_bytes": 24000
+    },
+    "demo_player/brainsprite.js": {
+      "sha256": "10ab6314ceb6bfe23c5f08342cab2f5a1b78bea66f3c85af1abe12d2272970eb",
+      "size_bytes": 18221
+    },
+    "demo_player/config.json": {
+      "sha256": "6fa983f415da0d11a9e04d8c7a32df68291e55d1c80c856d3abef5d38a28b3fd",
+      "size_bytes": 889
+    },
+    "demo_player/index.html": {
+      "sha256": "b91ab5eb2d1f81ba8d2799d33cd1cc239cd4d502685ffd4e1cb301cc3c633c2c",
+      "size_bytes": 1164
+    },
+    "demo_player/js/bundle.js": {
+      "sha256": "0aac71fb1e925c6159ed6d43dcdd7810b22bbad379590602553c1ea2b20f72f6",
+      "size_bytes": 2439
+    },
+    "demo_player/js/colormap.js": {
+      "sha256": "9419e5643c457666beeca5b74b48e0f90f30aedad13bfddfee7b79a4d4b3b0dd",
+      "size_bytes": 1451
+    },
+    "demo_player/js/dom.js": {
+      "sha256": "783fab949845f71811f2582a5e34584f063ce63a64007fd6a08b6f6c0480a2f2",
+      "size_bytes": 1279
+    },
+    "demo_player/js/lanes/brain.js": {
+      "sha256": "f2b2267fa8c34940649be902a9cf349437a628ddf6084be9c2aa76ef7d63d22b",
+      "size_bytes": 12387
+    },
+    "demo_player/js/lanes/parcel.js": {
+      "sha256": "21345a0bd35e8b91bda20725e68756a4d38ec976e3e9225210e27758044659f2",
+      "size_bytes": 15538
+    },
+    "demo_player/js/lanes/physio.js": {
+      "sha256": "92b404d3c0f25ec8a349adf81b473e81b59501f49d9f6007e5db5ded4f59a86c",
+      "size_bytes": 7191
+    },
+    "demo_player/js/lanes/video.js": {
+      "sha256": "bf37e8c8042b9fbfac8d05fcd6327a7f06c4ba29e856bedd9048a1ec1f44bed4",
+      "size_bytes": 9552
+    },
+    "demo_player/js/main.js": {
+      "sha256": "cf0f41ce8dacd37031ccd42387819bde396a3305db9bf8bee3d1b59449c96dcf",
+      "size_bytes": 11689
+    },
+    "demo_player/js/plot.js": {
+      "sha256": "e98a2b7267fae842c20867c03fd7d958e51622cf130d4dc1c148e3aec4ea2fa9",
+      "size_bytes": 5200
+    },
+    "demo_player/js/selectors.js": {
+      "sha256": "6fec3e6c2720a61ded0071280ee5f17a15bbf47dffdd5a81ed5ccc054d3cc177",
+      "size_bytes": 2234
+    },
+    "demo_player/js/state.js": {
+      "sha256": "b01ad6fb6cc45e8400663f83f1f0e3c8d7da43527193f0b481963c4847df07ad",
+      "size_bytes": 5726
+    },
+    "demo_player/js/timeline.js": {
+      "sha256": "70eb568ec23adc8d311bd714bb29019a83ee35fb60e2be1b1fe1222a6dc92d1e",
+      "size_bytes": 9749
+    },
+    "demo_player/js/transport.js": {
+      "sha256": "d07d87d177caa313c69bfae88d9d58747934dae6fddfa5988e1f69b94b66e0f5",
+      "size_bytes": 6456
+    },
+    "demo_player/player.css": {
+      "sha256": "51d41da7883a2a462cd6bbfb72d1c8aed7be0241f630355b446b905ce11239ee",
+      "size_bytes": 6922
+    },
     "player/brainsprite.js": {
       "sha256": "10ab6314ceb6bfe23c5f08342cab2f5a1b78bea66f3c85af1abe12d2272970eb",
       "size_bytes": 18221
     },
     "player/config.json": {
-      "sha256": "8e7478c91d78e1833bb7a64949768d1b2d12a12e47f6326906e525ae09292728",
-      "size_bytes": 929
+      "sha256": "6fa983f415da0d11a9e04d8c7a32df68291e55d1c80c856d3abef5d38a28b3fd",
+      "size_bytes": 889
     },
     "player/index.html": {
       "sha256": "b91ab5eb2d1f81ba8d2799d33cd1cc239cd4d502685ffd4e1cb301cc3c633c2c",
@@ -154,12 +366,12 @@
       "size_bytes": 6922
     }
   },
-  "recorded_at": "2026-12-07T02:25:18+00:00",
+  "recorded_at": "2026-12-07T03:54:03+00:00",
   "repository": {
-    "branch": null,
-    "commit": null,
+    "branch": "main",
+    "commit": "9d5966022dac7163c9c41baf998b71beabc084bd",
     "dirty": true,
-    "remote": null,
+    "remote": "git@github.com:courtois-neuromod/movie10.dash.git",
     "toplevel": "/home/pbellec/git/movie10.dash"
   },
   "schema": "airoh/provenance/1",

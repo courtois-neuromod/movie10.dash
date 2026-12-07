@@ -11,9 +11,10 @@ clock. It is an [`airoh`](https://pypi.org/project/airoh/) project whose pipelin
 CLAUDE.md). All inputs are registered-access CNeuroMod data.
 
 **Status (2026-12-06, scaffolded from friends.dash after the split):** the adapter, config and
-tests exist; `fetch`, `run --smoke`, `run` and `run-demo` work for sub-01 `bourne01`. The demo
-(one clip, `bourne01` from 120 s) is built but not released: `output_data/demo/` and
-`demo_player/` are gitignored until the clips are chosen and reviewed.
+tests exist; `fetch`, `run --smoke`, `run` and `run-demo` work for sub-01. The full bundle
+holds `bourne01`, `figures01`, `life01`, `wolf01` (both viewings of `figures01` and `life01`).
+The demo, tracked and served by cneuromod.dash, has one 60 s clip per film (sub-01, first
+viewing; starts chosen from frames of the full bundle, see `demo.clips`).
 
 ## movie10 decisions
 
@@ -26,8 +27,8 @@ tests exist; `fetch`, `run --smoke`, `run` and `run-demo` work for sub-01 `bourn
   entity (cndash handles all three). The second viewing is bundle run `<segment>_run-2`.
 - No annotations: no `events.json`, no gaze model, no alignment report (cndash skips those
   steps); the player shows no event rows and no video overlays (`tracks: []`).
-- Video 1136x480 (2.37:1) in the full bundle; the demo is 568x240 to keep that ratio (the demo
-  encoder scales to exactly `demo.video` width x height).
+- Video 1136x480 (`bourne`) or 1152x480 (the others) in the full bundle; the demo is 568x240,
+  close to both ratios (the demo encoder scales to exactly `demo.video` width x height).
 - Facts: sub-01 `bourne01` has physio (PPG QC fail at 50% valid, ECG / RSP / EDA pass); the h5
   and the sidecars agree on every sub-01 run but `wolf16` (sidecar 406 volumes, h5 405), which
   `run-brain` will refuse until that mismatch is understood.

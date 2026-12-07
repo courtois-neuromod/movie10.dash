@@ -19,7 +19,3 @@ alignment.tsv
 
 # Provenance is a tracked output: it records what produced everything else.
 !PROVENANCE.json
-
-# Not released yet: remove these two lines once the demo clips are chosen and reviewed.
-demo/
-demo_player/
