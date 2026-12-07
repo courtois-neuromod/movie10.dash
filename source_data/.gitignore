@@ -1,6 +1,9 @@
 # Registered-access CNeuroMod data, fetched by `invoke fetch`.
 cneuromod.all
 
+# The public movie10.annotations clone (transcripts), fetched by `invoke fetch`.
+movie10.annotations
+
 # Public nilearn assets, fetched once by fetch-template / fetch-parcel-labels.
 nilearn/
 cneuromod2026_parcels.tsv

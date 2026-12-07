@@ -19,6 +19,25 @@
       "sha256": null,
       "size_bytes": null
     },
+    "movie10_annotations": {
+      "datalad_id": null,
+      "declared_source": "https://github.com/courtois-neuromod/movie10.annotations",
+      "exists": true,
+      "git": {
+        "branch": "HEAD",
+        "commit": "4bf7cc4c608f71d50130bd2ad5a47275e3146a68",
+        "dirty": false,
+        "remote": "https://github.com/courtois-neuromod/movie10.annotations",
+        "toplevel": "/home/pbellec/git/movie10.dash/source_data/movie10.annotations"
+      },
+      "is_symlink": false,
+      "mode": "download",
+      "mtime": "2026-12-07T04:55:10+00:00",
+      "path": "source_data/movie10.annotations",
+      "resolved_path": "/home/pbellec/git/movie10.dash/source_data/movie10.annotations",
+      "sha256": null,
+      "size_bytes": null
+    },
     "parcel_labels": {
       "datalad_id": null,
       "declared_source": null,
@@ -39,13 +58,13 @@
       "git": null,
       "is_symlink": false,
       "mode": "local",
-      "mtime": "2026-12-07T02:21:37+00:00",
+      "mtime": "2026-12-07T04:57:23+00:00",
       "path": "source_data/nilearn",
       "resolved_path": "/home/pbellec/git/movie10.dash/source_data/nilearn",
       "sha256": null,
       "size_bytes": null
     }
   },
-  "recorded_at": "2026-12-07T03:49:26+00:00",
+  "recorded_at": "2026-12-07T04:57:28+00:00",
   "schema": "airoh/manifest/1"
 }

@@ -25,8 +25,12 @@ viewing; starts chosen from frames of the full bundle, see `demo.clips`).
 - `life` and `figures` were shown twice: BIDS names carry `_run-01` / `_run-02`; the h5 key
   writes `run-1` / `run-2`; physprep events are `_events.tsv` and the quality json has no run
   entity (cndash handles all three). The second viewing is bundle run `<segment>_run-2`.
-- No annotations: no `events.json`, no gaze model, no alignment report (cndash skips those
-  steps); the player shows no event rows and no video overlays (`tracks: []`).
+- One annotation track, `speech`: the word-level transcripts of the public
+  `movie10.annotations` repository (`datasets.movie10_annotations`, pinned by `ref`, checked out
+  by the adapter's `extra_fetch`). They have no sentences: `sentence_groups` closes a subtitle
+  line on `. ? !` or on a silence over 1.5 s, and cuts a longer sentence into even lines of at
+  most 12 words. `bourne09` has no transcript, so no
+  `events.json`. No scenes, shot cuts or gaze model; the player shows the karaoke subtitle only.
 - Video 1136x480 (`bourne`) or 1152x480 (the others) in the full bundle; the demo is 568x240,
   close to both ratios (the demo encoder scales to exactly `demo.video` width x height).
 - Facts: sub-01 `bourne01` has physio (PPG QC fail at 50% valid, ECG / RSP / EDA pass); the h5
@@ -52,7 +56,7 @@ uv run invoke fetch-runs                       # Install movie10/bids (no conten
 uv run invoke fetch-timeseries                 # Install movie10/timeseries; h5, dseg, mask of the selected subjects; fills h5_trs
 uv run invoke fetch-physprep                   # Install movie10/physprep; physio files of the selected runs only
 uv run invoke fetch-stimuli                    # Install movie10.stimuli (nested); .mkv of the selected segments (guard: needs --group/--segment or --all)
-uv run invoke fetch-template                   # ICBM152 T1 (nilearn) into source_data/nilearn/
+uv run invoke fetch-template                   # MNI152NLin2009cAsym T1 into source_data/nilearn/
 uv run invoke fetch-parcel-labels              # source_data/cneuromod2026_parcels.tsv (needs the smoke dseg)
 uv run invoke run --subject 01 --segment bourne01  # Build the bundle for a selection (all steps, then index + validate)
 uv run invoke run --smoke                      # Only the smoke run, video cut to 60 s

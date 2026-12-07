@@ -45,13 +45,23 @@ credentialed. Without access: broken `.mkv` symlinks. Fetched by `invoke fetch-s
 installs `movie10/bids/stimuli` (no recursion, no content) and refuses to run without `--group`
 or `--segment` unless `--all` is passed, printing the count and size.
 
-## Public nilearn assets (gitignored, fetched once)
+## `movie10.annotations/` (public, gitignored)
 
-- `nilearn/`: nilearn's download cache, written by `invoke fetch-template` (ICBM152 2009 T1,
-  `icbm152_2009/mni_icbm152_nlin_sym_09a/mni_icbm152_t1_tal_nlin_sym_09a.nii.gz`) and by
-  `invoke fetch-parcel-labels` (Schaefer 2018, 1000 parcels, 7 networks). Public, no
-  credentials. The T1 is the *symmetric 09a* template, used only as the atlas background under
-  the *asymmetric 09c* parcellation: a cosmetic mismatch, not used in any computation.
+A clone of [`courtois-neuromod/movie10.annotations`](https://github.com/courtois-neuromod/movie10.annotations)
+(plain git, ~7 MB), checked out at the `ref` of `datasets.movie10_annotations` by `invoke fetch`.
+Word-level transcripts:
+`annotations/transcripts/<movie>/movie10_<segment>_model-AA_transcript.json`, keys `transcript`
+and `words: [{word, start, end, confidence}]`, times in seconds from the segment start (assumed
+relative to the `.mkv` start; checked by eye in the player). No sentence list: the adapter groups
+the words into subtitle lines. Every segment has one except `bourne09`.
+
+## Public template assets (gitignored, fetched once)
+
+- `nilearn/`: the download cache of `invoke fetch-template` (TemplateFlow's 1 mm
+  MNI152NLin2009cAsym T1, `templateflow/tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-01_T1w.nii.gz`,
+  the space of the 09c parcellation; the atlas background only) and of
+  `invoke fetch-parcel-labels` (nilearn's Schaefer 2018, 1000 parcels, 7 networks). Public, no
+  credentials.
 - `cneuromod2026_parcels.tsv`: `atlas_label name network`, one row per label of the
   cneuromod2026 parcellation (1134 rows). Cortical labels (1-1000) take their Schaefer name and
   Yeo network; 1001-1050 are `subcortex_Tian_<n>`, above 1050 `cerebellum_Nettekoven_<n>`. Built
@@ -66,7 +76,7 @@ or `--segment` unless `--all` is passed, printing the count and size.
   (`RepetitionTime`), `h5_trs` (TR count of the run's key in the subject h5; empty when that h5
   is not present).
 - `availability.tsv`: one row per selected segment. Columns `segment`, `group`, `n_runs`,
-  `timeseries`, `physio`, `video`, `annotations` (always `none`: no annotation tracks). Values `yes` / `partial` / `no` (over the
+  `timeseries`, `physio`, `video`, `annotations` (`yes` when the segment has a transcript). Values `yes` / `partial` / `no` (over the
   selected runs). A git-annex symlink whose target is missing counts as absent.
 - `.fetch_failures.json`: paths a content retrieval could not get, not retried by the next call.
 - `MANIFEST.json` (tracked): what each dataset resolved to, with commits.

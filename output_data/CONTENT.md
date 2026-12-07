@@ -8,15 +8,16 @@ package (version `0.7.0`, see the last section).
 - `bundle/` — the full bundle built by `invoke run` for the fetched selection. Ignored by git.
   What the movie10 pipeline puts in it (all within the format below):
   - `atlas/sub-XX/`: one atlas per subject, from that subject's cneuromod2026 `dseg` (1134
-    parcels), with the volume sprites and the fsaverage5 surface montage (`bundle.surface`).
+    parcels), with the volume sprites and the fsaverage surface montage (`bundle.surface`: full-resolution mesh, dpi 200).
   - `stim/<segment>/`: `video.mp4` re-encoded from the `.mkv` (480 px high, 1136x480 for
     `bourne`, 1152x480 for the other films, CRF 26, one keyframe per second, AAC 96k) and `audio_envelope.*` (50 Hz RMS of
-    the soundtrack). No `events.json` and no `gaze_model.*`: movie10 has no annotation tracks.
+    the soundtrack) and `events.json` (one `speech` track: subtitle lines with word timings, from
+    the transcripts; absent for `bourne09`). No `gaze_model.*`.
   - `sub-XX/<run>/`: `brain.bin` (parcel timeseries z-scored per parcel within the run, `dt_s` =
     `RepetitionTime`), `physio.bin` (PPG, ECG, RSP, EDA from physprep at 50 Hz, absent for runs
     without physprep), `meta.json`. `<run>` is the segment, or `<segment>_run-2` for the second
     viewing of a `life` or `figures` segment.
-- `alignment.tsv` — never written for movie10: the speech-to-BOLD lag scan needs a transcript.
+- `alignment.tsv` — the speech-to-BOLD lag scan of `run-alignment`, from the transcripts.
 - `demo/` — the public demo bundle written by `invoke run-demo`, cut from the full `bundle/`
   (never from the sources). Parameters come from the `demo:` block of `invoke.yaml`: the clips
   (one per film: `bourne01`, `figures01`, `life01`, `wolf01`, first viewing only), `clip_s` real seconds each, `time_scale`, the video size and blur, and the

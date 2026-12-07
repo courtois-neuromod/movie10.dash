@@ -15,19 +15,24 @@ datasets:
     url: https://github.com/courtois-neuromod/cneuromod.all
     output_dir: source_data/cneuromod.all
     source: ../cneuromod.all
+  movie10_annotations:          # public, plain git; `ref` checked out by `fetch` (extra_fetch)
+    url: https://github.com/courtois-neuromod/movie10.annotations
+    output_dir: source_data/movie10.annotations
+    ref: 4bf7cc4
 
-# The dataset (read by the cndash tasks; the adapter is analysis/dataset.py). movie10 has no
-# annotation tracks: no events.json, gaze model or alignment report.
+# The dataset (read by the cndash tasks; the adapter is analysis/dataset.py). One annotation
+# track, `speech`, from the word-level transcripts of `datasets.movie10_annotations`; no scene,
+# shot or model gaze track.
 dataset:
   name: movie10                       # top-level folder in cneuromod.all
   adapter: analysis.dataset
   parcellation: cneuromod2026
   groups: [bourne, wolf, life, figures]
   smoke: {subject: "01", segment: bourne01}
-  event_tracks: []
+  event_tracks: [speech]               # tracks of stim/<segment>/events.json
   audio_envelope: {rate_hz: 50}           # stim/<segment>/audio_envelope.*, from video.mp4's audio
 
-# Small public assets built from nilearn downloads by their own fetch tasks (not by
+# Small public assets (TemplateFlow and nilearn downloads) built by their own fetch tasks (not by
 # airoh's fetch_data: there is no single URL); see source_data/CONTENT.md.
 files:
   parcel_labels: {output_file: source_data/cneuromod2026_parcels.tsv}
@@ -43,7 +48,7 @@ bundle:
   alignment_file: output_data/alignment.tsv
   # Surface view of each atlas (atlas/<id>/surf_*.png, cndash/lanes/surface.py): the dseg projected
   # on this nilearn mesh, a 2 x 2 montage rendered at `dpi` under an empty band for the colorbar.
-  surface: {mesh: fsaverage5, dpi: 100, top_band_px: 40}
+  surface: {mesh: fsaverage, dpi: 200, top_band_px: 80}
 
 # Public demo bundle (`invoke run-demo`): short blurred, silent, time-compressed clips cut from the
 # FULL bundle (output_data/bundle). A tracked release artifact once reviewed: neither `run` nor
@@ -61,16 +66,16 @@ demo:
     - {segment: life01, start_s: 420}     # a cheetah stalks, then the chase
     - {segment: wolf01, start_s: 300}     # office conversation
   video: {width: 568, height: 240, blur_sigma: 4, fps: 30, crf: 30, preset: slow}  # ~2.4:1, as the sources
-  event_tracks: []
-  bg_voxel_mm: 2.0
-  max_file_bytes: 2000000
-  max_total_bytes: 6000000
+  event_tracks: [speech]        # speech: the dialogue text of each clip
+  bg_voxel_mm: 1.0
+  max_file_bytes: 4500000
+  max_total_bytes: 9000000
   player:                       # overrides of player/config.json for the demo build
     title: "CNeuroMod movie10 player (demo)"
     selectors: [group]
     speeds: [0.25, 0.5, 1, 2]     # video rates: 1x, 2x, 4x and 8x real time at time_scale 4
     default_speed: 0.25           # start at 1x real time
-    tracks: []
+    tracks: [speech]
 
 # Player front end (`invoke run-player` / `serve`): cndash's player, with the movie10 overrides of
 # `overlay` (player/config.json: title, copyright notice), built into `dir`.
@@ -107,7 +112,8 @@ verify:
     - stim/*
     - atlas/*
     - sub-XX/*
-    # Files movie10 never has (named in the docs to say so), and an h5 key pattern.
+    # Bundle files named in the docs (they exist only under output_data/), files movie10 never
+    # has (named in the docs to say so), and an h5 key pattern.
     - events.json
     - _events.tsv
     - alignment.tsv
@@ -117,7 +123,8 @@ verify:
     - output_data/demo_player
     - demo
     - demo_player
-    - icbm152_2009/mni_icbm152_nlin_sym_09a/mni_icbm152_t1_tal_nlin_sym_09a.nii.gz
+    - templateflow/tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-01_T1w.nii.gz
+    - annotations/transcripts/*
     # In the cndash package (cneuromod.dash.code), not in this repository.
     - cndash/*
     - src/cndash/*

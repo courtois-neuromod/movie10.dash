@@ -54,3 +54,41 @@ def test_discover_real_movie10_bids():
     assert len(runs) == 6 * (10 + 17 + 2 * 5 + 2 * 12)
     assert {r.group for r in runs} == set(MOVIES)
     assert sum(r.bids_run == "02" for r in runs) == 6 * (5 + 12)
+
+
+def _word(text, start, end):
+    return {"word": text, "start": start, "end": end, "confidence": 1.0}
+
+
+def test_sentence_groups_split_on_punctuation_silence_and_length():
+    words = [_word("Hello", 0.0, 0.3), _word("there.", 0.3, 0.6),     # punctuation
+             _word("Who", 1.0, 1.2), _word("is", 1.2, 1.3),            # then a 2 s silence
+             _word("it", 3.3, 3.5)]
+    words += [_word(f"w{k}", 4.0 + k * 0.2, 4.1 + k * 0.2) for k in range(14)]  # no punctuation
+    groups = dataset.sentence_groups(words)
+    texts = [[w["word"] for w in g] for g in groups]
+    assert texts[:2] == [["Hello", "there."], ["Who", "is"]]
+    assert texts[2:] == [["it"] + [f"w{k}" for k in range(7)], [f"w{k}" for k in range(7, 14)]]
+
+
+def test_speech_events_shape():
+    events = dataset.speech_events([_word("Copy", 1.0, 1.25), _word("that.", 1.25, 1.5),
+                                    _word(" ", 1.5, 1.6)])
+    assert events == [{"onset_s": 1.0, "duration_s": 0.5, "label": "Copy that.",
+                       "words": [{"onset_s": 1.0, "duration_s": 0.25, "text": "Copy"},
+                                 {"onset_s": 1.25, "duration_s": 0.25, "text": "that."}]}]
+
+
+def test_event_tracks_reads_the_transcript(tmp_path):
+    folder = tmp_path / "annotations" / "transcripts" / "life"
+    folder.mkdir(parents=True)
+    (folder / "movie10_life01_model-AA_transcript.json").write_text(
+        '{"transcript": "Then.", "words": [{"word": "Then.", "start": 2.0, "end": 2.5, '
+        '"confidence": 0.9}]}')
+    roots = {dataset.ANNOTATIONS: tmp_path}
+    tracks = dataset.event_tracks(roots, "life01", ("speech",))
+    assert tracks["speech"]["kind"] == "interval"
+    assert tracks["speech"]["events"][0]["label"] == "Then."
+    assert dataset.event_tracks(roots, "bourne09", ("speech",)) == {}
+    assert dataset.annotations_status(roots, "life01") == "yes"
+    assert dataset.annotations_status(roots, "bourne09") == "no"

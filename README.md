@@ -9,8 +9,9 @@ The pipeline, the bundle format, the demo cutter and the player are the pinned
 [`cndash`](../cneuromod.dash.code) package (repository `cneuromod.dash.code`), shared with the
 other CNeuroMod dataset dashboards. This repository holds what is specific to *movie10*: the
 adapter `analysis/dataset.py` (film and segment names, the stimulus path), `invoke.yaml` and the
-player overrides in `player/config.json`. movie10 has no annotations: no events, no model gaze, no
-alignment report.
+player overrides in `player/config.json`. One annotation track, `speech`, from the word-level
+transcripts of the public [`movie10.annotations`](https://github.com/courtois-neuromod/movie10.annotations)
+repository (grouped into subtitle lines by the adapter); no scenes, shot cuts or model gaze.
 
 ## Setup
 
@@ -34,15 +35,15 @@ cndash (`invoke serve --fixture`).
 | `fetch-timeseries`  | Installs `movie10/timeseries`, gets h5 / dseg / mask of the selected subjects, fills `h5_trs` in `runs.tsv` |
 | `fetch-physprep`    | Installs `movie10/physprep`, gets the physio files of the selected runs only        |
 | `fetch-stimuli`     | Installs the nested `movie10.stimuli`, gets the selected segments' `.mkv`; refuses with no `--group` / `--segment` unless `--all` |
-| `fetch-template`    | Downloads the ICBM152 2009 T1 (nilearn) into `source_data/nilearn/`                 |
+| `fetch-template`    | Downloads the 1 mm MNI152NLin2009cAsym T1 (TemplateFlow) into `source_data/nilearn/` |
 | `fetch-parcel-labels` | Writes `source_data/cneuromod2026_parcels.tsv` (names and networks of the 1134 parcels) |
 | `run`               | Builds the bundle for a selection (`--subject --group --segment`, or `--smoke`): every `run-*` step below in order; `--force` cleans the selection first |
 | `run-atlas`         | `atlas/<subject>/`: label sprite, background sprite, `parcels.json`                 |
 | `run-brain`         | `<subject>/<run>/brain.bin`: z-scored parcel timeseries                             |
 | `run-physio`        | `<subject>/<run>/physio.bin`: PPG, ECG, RSP, EDA at 50 Hz, QC and peak events       |
 | `run-video`         | `stim/<segment>/video.mp4` (640x480 H.264) for segments whose `.mkv` is on disk     |
-| `run-events`        | `stim/<segment>/audio_envelope.*`; no `events.json` or `gaze_model` (no annotations for movie10) |
-| `run-alignment`     | Skips every run: the speech-BOLD lag scan needs a transcript, which movie10 does not have |
+| `run-events`        | `stim/<segment>/events.json` (the `speech` track; none for `bourne09`, which has no transcript) and `audio_envelope.*`; no `gaze_model` |
+| `run-alignment`     | Adds the selected runs to `output_data/alignment.tsv` (speech-BOLD lag scan from the transcripts) |
 | `run-index`         | Rewrites `index.json` from the bundle on disk and validates the bundle              |
 | `run-player`        | Builds the static player into `output_data/player/` (skipped if already built)      |
 | `serve`             | Rebuilds the player and serves it with the bundle at `/bundle/` (`--fixture`, `--demo`, `--port`) |
@@ -65,7 +66,7 @@ Use `invoke --list` for descriptions. `uv run pytest` runs the tests, `uv run ru
 | Folder / File  | Description |
 | -------------- | ----------- |
 | `analysis/`    | `dataset.py`: the movie10 adapter of cndash |
-| `player/`      | `config.json`: the movie10 overrides of cndash's player (title, copyright notice, no event tracks) |
+| `player/`      | `config.json`: the movie10 overrides of cndash's player (title, copyright notice, the `speech` track, default parcel 174) |
 | `tests/`       | pytest suite of the adapter and of the task list |
 | `source_data/` | Inputs — see [`source_data/CONTENT.md`](source_data/CONTENT.md) |
 | `output_data/` | Outputs and the format spec — see [`output_data/CONTENT.md`](output_data/CONTENT.md) |
