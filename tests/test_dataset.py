@@ -9,7 +9,7 @@ from cndash.sources.selection import discover_runs, parse_selection, segments_of
 
 from analysis import dataset
 
-REAL_ROOT = Path("/home/pbellec/git/cneuromod.all/movie10")
+REAL_ROOT = Path(__file__).parents[1] / "source_data" / "cneuromod.all" / "movie10"
 MOVIES = ["bourne", "wolf", "life", "figures"]
 
 
