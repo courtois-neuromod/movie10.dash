@@ -1,0 +1,51 @@
+{
+  "assets": {
+    "cneuromod_all": {
+      "datalad_id": "8d29aa4a-b016-4e8e-ac87-fa9b8b8a9359",
+      "declared_source": "../cneuromod.all",
+      "exists": true,
+      "git": {
+        "branch": "main",
+        "commit": "0e3a8f6f6ea134c16060486de485848e1931c24d",
+        "dirty": true,
+        "remote": "git@github.com:courtois-neuromod/cneuromod.all.git",
+        "toplevel": "/home/pbellec/git/cneuromod.all"
+      },
+      "is_symlink": true,
+      "mode": "symlink",
+      "mtime": "2026-12-05T19:20:04+00:00",
+      "path": "source_data/cneuromod.all",
+      "resolved_path": "/home/pbellec/git/cneuromod.all",
+      "sha256": null,
+      "size_bytes": null
+    },
+    "parcel_labels": {
+      "datalad_id": null,
+      "declared_source": null,
+      "exists": true,
+      "git": null,
+      "is_symlink": false,
+      "mode": "local",
+      "mtime": "2026-12-07T02:22:38+00:00",
+      "path": "source_data/cneuromod2026_parcels.tsv",
+      "resolved_path": "/home/pbellec/git/movie10.dash/source_data/cneuromod2026_parcels.tsv",
+      "sha256": "f88291d76012afcab7539ebb7a6f5feb9ee31d7c99d26291b71977d72b432a44",
+      "size_bytes": 43094
+    },
+    "template_t1": {
+      "datalad_id": null,
+      "declared_source": null,
+      "exists": true,
+      "git": null,
+      "is_symlink": false,
+      "mode": "local",
+      "mtime": "2026-12-07T02:21:37+00:00",
+      "path": "source_data/nilearn",
+      "resolved_path": "/home/pbellec/git/movie10.dash/source_data/nilearn",
+      "sha256": null,
+      "size_bytes": null
+    }
+  },
+  "recorded_at": "2026-12-07T02:22:42+00:00",
+  "schema": "airoh/manifest/1"
+}

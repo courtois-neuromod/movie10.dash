@@ -1,0 +1,169 @@
+{
+  "command": "/home/pbellec/git/movie10.dash/.venv/bin/invoke run --subject 01 --segment bourne01",
+  "environment": {
+    "lockfiles": {
+      "uv.lock": "8ea05471348ad24501c3c52f3c5635783fdfdd32ffdd0fa7f85b04683b118a2f"
+    },
+    "packages": {
+      "airoh": "0.6.0",
+      "cndash": "0.7.0",
+      "invoke": "3.0.3",
+      "pandas": "3.1.2",
+      "pytest": "9.2.0",
+      "ruff": "0.17.6"
+    },
+    "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35",
+    "python": "3.14.0"
+  },
+  "inputs": {
+    "assets": {
+      "cneuromod_all": {
+        "commit": "0e3a8f6f6ea134c16060486de485848e1931c24d",
+        "resolved_path": "/home/pbellec/git/cneuromod.all",
+        "sha256": null
+      },
+      "parcel_labels": {
+        "commit": null,
+        "resolved_path": "/home/pbellec/git/movie10.dash/source_data/cneuromod2026_parcels.tsv",
+        "sha256": "f88291d76012afcab7539ebb7a6f5feb9ee31d7c99d26291b71977d72b432a44"
+      },
+      "template_t1": {
+        "commit": null,
+        "resolved_path": "/home/pbellec/git/movie10.dash/source_data/nilearn",
+        "sha256": null
+      }
+    },
+    "manifest_file": "source_data/MANIFEST.json",
+    "manifest_sha256": "d36ac7d9a4689cca6995f7ebb976cacc7fbefc90d855631e09389d1b0b494c60"
+  },
+  "outputs": {
+    "bundle/atlas/sub-01/bg.png": {
+      "sha256": "c638f5a513feb534156f0c2b7e511c5d6bfd38c9c63af74ca731d276a4cbd650",
+      "size_bytes": 3460191
+    },
+    "bundle/atlas/sub-01/labels.png": {
+      "sha256": "538e486143751341b5a277588883ef9bdc63c25e40c2f2c6b7337052d7179332",
+      "size_bytes": 135930
+    },
+    "bundle/atlas/sub-01/parcels.json": {
+      "sha256": "aa2c9ae15d4423da686d519e3829f47282f7bd9e5d8ed854c32baca0788545bc",
+      "size_bytes": 223020
+    },
+    "bundle/atlas/sub-01/surf_bg.png": {
+      "sha256": "2bcbd57521a32204998fb78681b59a8fea88e9c94b783b47bc2359924236c007",
+      "size_bytes": 21984
+    },
+    "bundle/atlas/sub-01/surf_labels.png": {
+      "sha256": "519520793ac9e7a0db3917d7c92a2363a60bb1cc3200ac43199611ac9df9537d",
+      "size_bytes": 42217
+    },
+    "bundle/index.json": {
+      "sha256": "f433501764931297ff3f6c681f10ee0ff3d535691ea2d3279d28a8d060ba0bd5",
+      "size_bytes": 825
+    },
+    "bundle/stim/bourne01/audio_envelope.bin": {
+      "sha256": "3403b031be3c899394e4bcef30b293aba6ce859dfd0ba5c29a399aca56bbe381",
+      "size_bytes": 6000
+    },
+    "bundle/stim/bourne01/audio_envelope.json": {
+      "sha256": "37faccf6cf57c646c247db64d76ad8b83f86a9a8d28b1fe6700934caddf4937a",
+      "size_bytes": 245
+    },
+    "bundle/stim/bourne01/video.mp4": {
+      "sha256": "b4b34c16248fcd007f4673c81e52bfafcd1060b370f5de39bdb2269c2980f899",
+      "size_bytes": 45690842
+    },
+    "bundle/sub-01/bourne01/brain.bin": {
+      "sha256": "db6099c13c0a24cb88e52278dfb876edce6285ada2a6c70a998cfe70afa294df",
+      "size_bytes": 459270
+    },
+    "bundle/sub-01/bourne01/meta.json": {
+      "sha256": "def7d2bd15f976d3d3649d56af7069be08728db768711a249ce57b26ac62b25f",
+      "size_bytes": 22269
+    },
+    "bundle/sub-01/bourne01/physio.bin": {
+      "sha256": "0ab88ef86cf44284f3a204e1bf63adf3df2a7f619b6115207ab5d7e3a20539ca",
+      "size_bytes": 240792
+    },
+    "player/brainsprite.js": {
+      "sha256": "10ab6314ceb6bfe23c5f08342cab2f5a1b78bea66f3c85af1abe12d2272970eb",
+      "size_bytes": 18221
+    },
+    "player/config.json": {
+      "sha256": "8e7478c91d78e1833bb7a64949768d1b2d12a12e47f6326906e525ae09292728",
+      "size_bytes": 929
+    },
+    "player/index.html": {
+      "sha256": "b91ab5eb2d1f81ba8d2799d33cd1cc239cd4d502685ffd4e1cb301cc3c633c2c",
+      "size_bytes": 1164
+    },
+    "player/js/bundle.js": {
+      "sha256": "0aac71fb1e925c6159ed6d43dcdd7810b22bbad379590602553c1ea2b20f72f6",
+      "size_bytes": 2439
+    },
+    "player/js/colormap.js": {
+      "sha256": "9419e5643c457666beeca5b74b48e0f90f30aedad13bfddfee7b79a4d4b3b0dd",
+      "size_bytes": 1451
+    },
+    "player/js/dom.js": {
+      "sha256": "783fab949845f71811f2582a5e34584f063ce63a64007fd6a08b6f6c0480a2f2",
+      "size_bytes": 1279
+    },
+    "player/js/lanes/brain.js": {
+      "sha256": "f2b2267fa8c34940649be902a9cf349437a628ddf6084be9c2aa76ef7d63d22b",
+      "size_bytes": 12387
+    },
+    "player/js/lanes/parcel.js": {
+      "sha256": "21345a0bd35e8b91bda20725e68756a4d38ec976e3e9225210e27758044659f2",
+      "size_bytes": 15538
+    },
+    "player/js/lanes/physio.js": {
+      "sha256": "92b404d3c0f25ec8a349adf81b473e81b59501f49d9f6007e5db5ded4f59a86c",
+      "size_bytes": 7191
+    },
+    "player/js/lanes/video.js": {
+      "sha256": "bf37e8c8042b9fbfac8d05fcd6327a7f06c4ba29e856bedd9048a1ec1f44bed4",
+      "size_bytes": 9552
+    },
+    "player/js/main.js": {
+      "sha256": "cf0f41ce8dacd37031ccd42387819bde396a3305db9bf8bee3d1b59449c96dcf",
+      "size_bytes": 11689
+    },
+    "player/js/plot.js": {
+      "sha256": "e98a2b7267fae842c20867c03fd7d958e51622cf130d4dc1c148e3aec4ea2fa9",
+      "size_bytes": 5200
+    },
+    "player/js/selectors.js": {
+      "sha256": "6fec3e6c2720a61ded0071280ee5f17a15bbf47dffdd5a81ed5ccc054d3cc177",
+      "size_bytes": 2234
+    },
+    "player/js/state.js": {
+      "sha256": "b01ad6fb6cc45e8400663f83f1f0e3c8d7da43527193f0b481963c4847df07ad",
+      "size_bytes": 5726
+    },
+    "player/js/timeline.js": {
+      "sha256": "70eb568ec23adc8d311bd714bb29019a83ee35fb60e2be1b1fe1222a6dc92d1e",
+      "size_bytes": 9749
+    },
+    "player/js/transport.js": {
+      "sha256": "d07d87d177caa313c69bfae88d9d58747934dae6fddfa5988e1f69b94b66e0f5",
+      "size_bytes": 6456
+    },
+    "player/player.css": {
+      "sha256": "51d41da7883a2a462cd6bbfb72d1c8aed7be0241f630355b446b905ce11239ee",
+      "size_bytes": 6922
+    }
+  },
+  "recorded_at": "2026-12-07T02:25:18+00:00",
+  "repository": {
+    "branch": null,
+    "commit": null,
+    "dirty": true,
+    "remote": null,
+    "toplevel": "/home/pbellec/git/movie10.dash"
+  },
+  "schema": "airoh/provenance/1",
+  "tasks": [
+    "run-atlas run-brain run-physio run-video run-events run-alignment run-index run-player"
+  ]
+}

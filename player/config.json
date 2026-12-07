@@ -1,0 +1,6 @@
+{
+  "title": "CNeuroMod movie10 player",
+  "notice_html": "The videos are altered excerpts of copyrighted films (<cite>The Bourne Supremacy</cite>, <cite>The Wolf of Wall Street</cite>, <cite>Life</cite>, <cite>Hidden Figures</cite>; &copy; their respective rights holders), shown only to illustrate a scientific study.",
+  "selectors": ["group", "segment", "subject", "run"],
+  "tracks": []
+}

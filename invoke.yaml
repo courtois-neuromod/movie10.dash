@@ -1,0 +1,125 @@
+# invoke.yaml
+
+# source data folders
+source_data_dir: source_data
+
+# output data folders
+output_data_dir: output_data
+
+# Registered-access CNeuroMod data, retrieved by `invoke fetch` (see source_data/CONTENT.md).
+#
+# `source:` is resolved against the directory `invoke` runs from (the project
+# root), so ../cneuromod.all is the sibling checkout ~/git/cneuromod.all.
+datasets:
+  cneuromod_all:
+    url: https://github.com/courtois-neuromod/cneuromod.all
+    output_dir: source_data/cneuromod.all
+    source: ../cneuromod.all
+
+# The dataset (read by the cndash tasks; the adapter is analysis/dataset.py). movie10 has no
+# annotation tracks: no events.json, gaze model or alignment report.
+dataset:
+  name: movie10                       # top-level folder in cneuromod.all
+  adapter: analysis.dataset
+  parcellation: cneuromod2026
+  groups: [bourne, wolf, life, figures]
+  smoke: {subject: "01", segment: bourne01}
+  event_tracks: []
+  audio_envelope: {rate_hz: 50}           # stim/<segment>/audio_envelope.*, from video.mp4's audio
+
+# Small public assets built from nilearn downloads by their own fetch tasks (not by
+# airoh's fetch_data: there is no single URL); see source_data/CONTENT.md.
+files:
+  parcel_labels: {output_file: source_data/cneuromod2026_parcels.tsv}
+  template_t1: {output_dir: source_data/nilearn}
+
+# Bundle building (`invoke run`); format spec in cndash's FORMAT.md (output_data/CONTENT.md).
+bundle:
+  dir: output_data/bundle
+  clip_z: 4.0
+  physio: {rate_hz: 50, channels: [PPG, ECG, RSP, EDA]}
+  video: {height: 480, crf: 26, preset: medium, gop_s: 1, audio_bitrate: 96k, smoke_seconds: 60}
+  alignment: {max_lag_tr: 1.0, min_peak_r: 0.3, max_duration_gap_tr: 2.0}
+  alignment_file: output_data/alignment.tsv
+  # Surface view of each atlas (atlas/<id>/surf_*.png, cndash/lanes/surface.py): the dseg projected
+  # on this nilearn mesh, a 2 x 2 montage rendered at `dpi` under an empty band for the colorbar.
+  surface: {mesh: fsaverage5, dpi: 100, top_band_px: 40}
+
+# Public demo bundle (`invoke run-demo`): short blurred, silent, time-compressed clips cut from the
+# FULL bundle (output_data/bundle). A tracked release artifact once reviewed: neither `run` nor
+# `clean` touches it. movie10 has no scenes track, so every clip needs a pinned `start_s`.
+demo:
+  dir: output_data/demo
+  player_dir: output_data/demo_player   # built demo player (`invoke run-demo-player`)
+  subjects: ["01"]
+  clip_s: 60                    # real seconds per clip
+  time_scale: 4                 # played 4x faster: a 15 s video
+  propose_after_s: 120
+  clips:
+    - {segment: bourne01, start_s: 120}
+  video: {width: 568, height: 240, blur_sigma: 4, fps: 30, crf: 30, preset: slow}  # 2.37:1, as the source
+  event_tracks: []
+  bg_voxel_mm: 2.0
+  max_file_bytes: 2000000
+  max_total_bytes: 6000000
+  player:                       # overrides of player/config.json for the demo build
+    title: "CNeuroMod movie10 player (demo)"
+    selectors: [group]
+    speeds: [0.25, 0.5, 1, 2]     # video rates: 1x, 2x, 4x and 8x real time at time_scale 4
+    default_speed: 0.25           # start at 1x real time
+    tracks: []
+
+# Player front end (`invoke run-player` / `serve`): cndash's player, with the movie10 overrides of
+# `overlay` (player/config.json: title, copyright notice), built into `dir`.
+player:
+  overlay: player
+  dir: output_data/player
+  port: 8000
+
+# provenance records
+#
+# Written by `fetch` and `run` (see airoh.provenance). Both are git-tracked.
+# PROVENANCE.json is *expected* to change on every run.
+manifest_file: source_data/MANIFEST.json
+provenance_file: output_data/PROVENANCE.json
+provenance_hash_max_bytes: 104857600
+
+# `invoke verify` settings.
+verify:
+  # task_list reads tasks.py statically and cannot see the tasks imported from cndash:
+  # tests/test_tasks_documented.py checks the real collection against README.md instead.
+  skip_checks: [task_list]
+  # ruff.toml: CLAUDE.md mentions it conditionally (only non-uv projects have it).
+  # Paths named in docs that are patterns, or exist only after fetch / in other repos.
+  ignore_paths:
+    - ruff.toml
+    - .fetch_failures.json
+    # Paths of the cneuromod.all checkout, patterns, and the bundle layout named in the docs.
+    - movie10/*
+    - bids/*
+    - physprep/*
+    - timeseries/*
+    - stimuli/*
+    - <subject>/*
+    - stim/*
+    - atlas/*
+    - sub-XX/*
+    # Files movie10 never has (named in the docs to say so), and an h5 key pattern.
+    - events.json
+    - _events.tsv
+    - alignment.tsv
+    - ses-YYY/*
+    # The demo exists only after `invoke run-demo`.
+    - output_data/demo
+    - output_data/demo_player
+    - demo
+    - demo_player
+    - icbm152_2009/mni_icbm152_nlin_sym_09a/mni_icbm152_t1_tal_nlin_sym_09a.nii.gz
+    # In the cndash package (cneuromod.dash.code), not in this repository.
+    - cndash/*
+    - src/cndash/*
+    - FORMAT.md
+    # cneuromod.dash's site layout.
+    - site/<id>
+    - site/<id>/*
+  max_tracked_bytes: 10485760
